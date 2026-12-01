@@ -8,17 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3EFEA; --surface:#FFFFFF; --ink:#2A2420; --muted:#6B625A;
-  --accent:#7A4A2B; --crema:#B9792F; --line:#D8CFC6; --ring:rgba(185,121,47,.22);
+  --bg:#EAF0F4; --surface:#FFFFFF; --ink:#17283A; --muted:#51667A;
+  --accent:#35698F; --crema:#5B8FB8; --line:#C3D2DE; --ring:rgba(53,105,143,.22);
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   box-sizing:border-box;
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#18130F;--surface:#241C16;--ink:#EEE6DD;--muted:#A89C90;--accent:#E0A25A;--crema:#E0A25A;--line:#3A2F27;--ring:rgba(224,162,90,.2)}
+  :root:not([data-theme="light"]){--bg:#0F1A24;--surface:#172635;--ink:#E6EEF5;--muted:#9DB1C3;--accent:#7FB2D9;--crema:#7FB2D9;--line:#263A4C;--ring:rgba(127,178,217,.2)}
 }
-:root[data-theme="dark"]{--bg:#18130F;--surface:#241C16;--ink:#EEE6DD;--muted:#A89C90;--accent:#E0A25A;--crema:#E0A25A;--line:#3A2F27;--ring:rgba(224,162,90,.2)}
+:root[data-theme="dark"]{--bg:#0F1A24;--surface:#172635;--ink:#E6EEF5;--muted:#9DB1C3;--accent:#7FB2D9;--crema:#7FB2D9;--line:#263A4C;--ring:rgba(127,178,217,.2)}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.9;font-size:17px}
@@ -27,11 +27,11 @@ a{color:var(--accent)}
 
 /* top bar */
 .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  padding:calc(env(safe-area-inset-top,0px) + 12px) max(5vw,16px) 12px;background:rgba(24,16,11,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F4ECE3}
-.logo{font-family:var(--serif);font-weight:900;font-size:1.35rem;letter-spacing:.12em;color:#F4ECE3;text-decoration:none}
+  padding:calc(env(safe-area-inset-top,0px) + 12px) max(5vw,16px) 12px;background:rgba(15,26,36,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#EEF4F9}
+.logo{font-family:var(--serif);font-weight:900;font-size:1.35rem;letter-spacing:.12em;color:#EEF4F9;text-decoration:none}
 .nav{display:flex;align-items:center;gap:1.6rem}
-.nav a,.menu summary{color:#F4ECE3;text-decoration:none;font-size:.95rem;font-weight:500;letter-spacing:.08em}
-.nav a:hover{color:#E8B877}
+.nav a,.menu summary{color:#EEF4F9;text-decoration:none;font-size:.95rem;font-weight:500;letter-spacing:.08em}
+.nav a:hover{color:#9CC4E4}
 .menu{position:relative}
 .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45rem;user-select:none}
 .menu summary::-webkit-details-marker{display:none}
@@ -49,14 +49,14 @@ a{color:var(--accent)}
 }
 
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 6vw 120px;color:#F7EFE6;
-  background:radial-gradient(ellipse at 70% 20%,#5a3a27 0%,transparent 60%),linear-gradient(165deg,#2a1c15,#3b271b 55%,#1b130e)}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 6vw 120px;color:#EEF4F9;
+  background:radial-gradient(ellipse at 70% 20%,#3d5f7c 0%,transparent 60%),linear-gradient(165deg,#14222f,#1f3a52 55%,#0d1822)}
 .ring{position:absolute;left:50%;top:50%;width:min(86vw,720px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  border:2px solid rgba(232,184,119,.22);box-shadow:0 0 0 22px transparent,0 0 0 23px rgba(232,184,119,.14);animation:settle 1.6s cubic-bezier(.2,.8,.2,1) both}
+  border:2px solid rgba(156,196,228,.25);box-shadow:0 0 0 22px transparent,0 0 0 23px rgba(156,196,228,.14);animation:settle 1.6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes settle{from{transform:translate(-50%,-50%) scale(1.15) rotate(-8deg);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
 .hero h1{position:relative;margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,8vw,5.6rem);letter-spacing:.1em;line-height:1.25}
-.hero .verbs{position:relative;margin:1.2rem 0 0;font-family:var(--serif);font-size:clamp(1rem,2.6vw,1.5rem);letter-spacing:.7em;padding-left:.7em;color:#E8B877}
-.hero .meta{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:.85rem;letter-spacing:.14em;color:rgba(247,239,230,.7);padding:0 6vw}
+.hero .verbs{position:relative;margin:1.2rem 0 0;font-family:var(--serif);font-size:clamp(1rem,2.6vw,1.5rem);letter-spacing:.7em;padding-left:.7em;color:#9CC4E4}
+.hero .meta{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:.85rem;letter-spacing:.14em;color:rgba(238,244,249,.72);padding:0 6vw}
 .hero .meta p{margin:.2rem 0}
 
 /* content */
@@ -104,10 +104,10 @@ footer{margin-top:4vh;padding:3rem 6vw;text-align:center;color:var(--muted);font
 <header class="hero" id="top">
   <div class="ring" aria-hidden="true"></div>
   <h1>珈縫咖啡</h1>
-  <p class="verbs">烘焙　沖煮　享用</p>
+  <p class="verbs">烘焙　沖煮　義式</p>
   <div class="meta">
-    <p>SINCE 2018</p>
-    <p>彰化縣芳苑鄉三和村斗苑路頂後段26號　營業時間 週一到週四 7:00~12:00</p>
+    <p>SINCE 2026</p>
+    <p>彰化縣芳苑鄉三合村斗苑路頂後段26號　營業時間 週一到週五 7:00~12:00</p>
   </div>
 </header>
 
@@ -124,15 +124,6 @@ footer{margin-top:4vh;padding:3rem 6vw;text-align:center;color:var(--muted);font
         <div class="year">2025.7月</div>
         <h3>辭掉工作，開始學烘豆</h3>
         <p>下班後在租來的小工作室練習烘焙，每一批都記錄風味，也送給朋友試喝。</p>
-      </li>
-      <li>
-        <div class="year">2026</div>
-        <h3>找到第一個店面</h3>
-        <p>巷口一間十二坪的舊雜貨店，採光很好。我們自己刷牆、自己做吧台。</p>
-        <details>
-          <summary>展開完整故事</summary>
-          <p>在這裡寫下找店面的過程：看了幾間、為什麼選這一間、遇到哪些困難，以及誰幫了你。</p>
-        </details>
       </li>
       <li>
         <div class="year">2026</div>
@@ -154,13 +145,13 @@ footer{margin-top:4vh;padding:3rem 6vw;text-align:center;color:var(--muted);font
 
   <section class="block" id="founder" aria-label="創辦人的話">
     <div class="quote">
-      <blockquote>「我們沒有想過要做多大，只想讓每個走進來的人，喝到一杯誠實的咖啡。」</blockquote>
+      <blockquote>「我們沒有想過要做多大，只想讓每個走進來的人，喝到一杯好喝的咖啡。」</blockquote>
     </div>
   </section>
 
   <section class="block visit" id="visit">
     <p>地址：彰化縣芳苑鄉三合村斗苑路頂後段26號</p>
-    <p>營業時間：週一到週四 7:00~12:00</p>
+    <p>營業時間：週一到週五 7:00~12:00</p>
     <p>聯絡：請填入電話、Facebook 或 Instagram</p>
   </section>
 </main>
